@@ -1,7 +1,7 @@
 /* The press kit: bio, every set, photos. Written by scripts/epk.py */
 HB.EPK = {
  "bio": [
-  "HeyBud! is a DJ and producer from Phoenix, Arizona. He has played Decadence Arizona three times, plus PHXLIGHTS and Gem & Jam, and supported Vanic, Manic Focus, sumthin sumthin, BARDZ and Yultron in Tempe.",
+  "HeyBud! is a DJ and producer from Phoenix, Arizona. He has played Decadence Arizona three times, plus PHXLIGHTS and Gem & Jam, and supported HALIENE, Vanic, Blunts & Blondes, Yultron, sumthin sumthin, BARDZ and Manic Focus in Tempe.",
   "His own music runs from the PlayGround mixes to HUMBA., ENERGY. and ORANGE BLOSSOMS., and it all lives in the same world: Bud, a kid in a backwards propeller cap."
  ],
  "fest": [
@@ -34,6 +34,11 @@ HB.EPK = {
  ],
  "club": [
   {
+   "n": "HALIENE",
+   "v": "Sunbar, Tempe",
+   "d": "Nov 6, 2026"
+  },
+  {
    "n": "Yultron",
    "v": "with Honu. Darkstar Theater, Tempe",
    "d": "Jul 22, 2023"
@@ -59,8 +64,8 @@ HB.EPK = {
    "d": "Sep 18, 2021"
   },
   {
-   "n": "Sunbar",
-   "v": "Tempe",
+   "n": "Blunts & Blondes",
+   "v": "Sunbar, Tempe",
    "d": "May 1, 2021",
    "s": "https://soundcloud.com/heybudofficial/coles-mix"
   }

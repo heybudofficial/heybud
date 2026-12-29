@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "HeyBud!", "url": "https://heybudmusic.com/", "image": "https://heybudmusic.com/img/share.jpg", "email": "heybudofficial@gmail.com", "foundingLocation": "Phoenix, Arizona", "sameAs": ["https://soundcloud.com/heybudofficial", "https://www.instagram.com/heybudofficial/", "https://www.facebook.com/heybudofficial/"]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a0592">
-<link rel="stylesheet" href="css/style.css?v=1a992fdd4e">
+<link rel="stylesheet" href="css/style.css?v=9156192d3e">
 </head>
 <body>
 <!-- the wordmark, and Bud traced from his own drawing in parts that can move -->
@@ -100,7 +100,7 @@
   const start = async (hot) => {
     try {
       const three = 'three@0.159.0/build/three.min.js'; show(3); await load('js/three.min.js').catch(() => load('https://cdn.jsdelivr.net/npm/' + three)); show(24);
-      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'epk', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js?v=1a992fdd4e'); show(done + 1.03); }
+      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'epk', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js?v=9156192d3e'); show(done + 1.03); }
       if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['400 20px "Titan One"', '500 20px Urbanist', '400 20px "Share Tech Mono"'].map((f) => document.fonts.load(f))).catch(() => {}), new Promise((ok) => setTimeout(ok, 2500))]);
       await HB.game.boot(tick, hot); bar.classList.add('off'); setTimeout(() => { bar.hidden = true; }, 800);
     } catch (e) {
