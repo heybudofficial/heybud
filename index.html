@@ -78,7 +78,7 @@
   <header>
     <svg class="word" viewBox="-265 -62 530 124" role="img" aria-label="HeyBud!"><use href="#word"/></svg>
     <div class="tabs" role="tablist">
-      <button role="tab" id="tab-map" data-tab="map">Map</button><button role="tab" id="tab-quests" data-tab="quests">Quests</button><button role="tab" id="tab-music" data-tab="music">Music</button><button role="tab" id="tab-book" data-tab="book">Book</button><button role="tab" id="tab-more" data-tab="more">More</button>
+      <button role="tab" id="tab-map" data-tab="map">Map</button><button role="tab" id="tab-quests" data-tab="quests">Quests</button><button role="tab" id="tab-music" data-tab="music">Music</button><button role="tab" id="tab-epk" data-tab="epk">EPK</button><button role="tab" id="tab-book" data-tab="book">Book</button><button role="tab" id="tab-more" data-tab="more">More</button>
     </div>
     <button class="quiet" id="bShare">Share</button>
     <button class="quiet shut">Close</button>
@@ -87,7 +87,7 @@
   <main role="tabpanel" tabindex="-1"></main>
 </div>
 
-<noscript><p>HeyBud! World needs JavaScript. Hear HeyBud! at <a href="https://soundcloud.com/heybudofficial">soundcloud.com/heybudofficial</a>, or book him at heybudofficial@gmail.com.</p></noscript>
+<noscript><p>HeyBud! World needs JavaScript. Hear HeyBud! at <a href="https://soundcloud.com/heybudofficial">soundcloud.com/heybudofficial</a>, see his press kit at <a href="https://heybudmusic.com/epk/">heybudmusic.com/epk</a>, or book him at heybudofficial@gmail.com.</p></noscript>
 
 <script>
 {
@@ -100,7 +100,7 @@
   const start = async (hot) => {
     try {
       const three = 'three@0.159.0/build/three.min.js'; show(3); await load('js/three.min.js').catch(() => load('https://cdn.jsdelivr.net/npm/' + three)); show(24);
-      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js'); show(done + 1.1); }
+      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'epk', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js'); show(done + 1.03); }
       if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['400 20px "Titan One"', '500 20px Urbanist', '400 20px "Share Tech Mono"'].map((f) => document.fonts.load(f))).catch(() => {}), new Promise((ok) => setTimeout(ok, 2500))]);
       await HB.game.boot(tick, hot); bar.classList.add('off'); setTimeout(() => { bar.hidden = true; }, 800);
     } catch (e) {
