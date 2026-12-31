@@ -12,7 +12,7 @@
   let hero, blob, shotT = 0;
 
   /* ---------- saving ---------- */
-  G.save = () => { if (G.zone === 'city' && G.mode !== 'title') S.pos = [P.safe.x, P.safe.y, P.safe.z, P.yaw]; S.mute = A.muted; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private window: play on without it */ } };
+  G.save = () => { if (G.dead) return; if (G.zone === 'city' && G.mode !== 'title') S.pos = [P.safe.x, P.safe.y, P.safe.z, P.yaw]; S.mute = A.muted; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private window: play on without it */ } };
   function restore(hot) {
     let d = null, o = null; try { d = JSON.parse(localStorage.getItem(KEY)); if (!d) o = JSON.parse(localStorage.getItem(OLD)); } catch (e) { d = null; } if (hot && hot.S) d = hot.S; if (d && d.v === 2) { Object.assign(S, fresh(), d); if (!d.items) for (const id in S.stems) { const q = HB.STEM[id].place; S.items[HB.DEEP[q].item] = 1; S.gates[q] = 1; S.hearts++; } }
     else if (o) { /* somebody who played the first version keeps their mixtapes and their lap */ S.tapes = (o.tapes || []).filter((id) => HB.TAPES.some((t) => t.id === id)); S.lap = o.lap || 0; S.q = o.q || 'auto'; S.mute = !!o.mute; } P.hp = S.hearts * 2; if (S.mute) A.muted = true;
@@ -415,6 +415,8 @@
       if (UI.talking()) { if (press && on.closest('.asks')) return; if (['Space', 'Enter', 'KeyE'].includes(c)) { e.preventDefault(); if (!e.repeat) UI.next(); } return; } if (press && on.closest('#hud')) return; if (!document.body.classList.contains('keys')) touch(false); if (/^(Arrow|Space)/.test(c)) e.preventDefault(); if (e.repeat) return; K[c] = true; ax(); if (c === 'Space') { I.jump = true; I.jumpP = .14; } if (c === 'KeyE' || c === 'Enter' || c === 'KeyJ') { I.actP = .2; I.act = true; } if (c === 'KeyF' || c === 'KeyH' || c === 'KeyK') I.heyP = .2; if (c === 'KeyQ' || c === 'KeyL') I.itemP = .2; if (c === 'KeyR') swap(); if (c === 'KeyM' || c === 'Tab') { e.preventDefault(); G.menu('map'); } if (c === 'KeyN') G.sound();
     });
     addEventListener('keyup', (e) => { K[e.code] = false; ax(); if (e.code === 'Space') I.jump = false; if (/^(KeyE|Enter|KeyJ)$/.test(e.code)) I.act = false; }); addEventListener('blur', () => { for (const k in K) K[k] = false; ax(); I.jump = I.act = false; });
+    /* open in a second tab that has played on: this one never saves over it, and catches up when you come back */
+    const back = () => { if (G.dead && !document.hidden) location.reload(); }; addEventListener('storage', (e) => { if (e.key === KEY) G.dead = true; }); addEventListener('focus', back); document.addEventListener('visibilitychange', back);
     addEventListener('hashchange', route); addEventListener('pagehide', () => { if (!G.dead && G.mode !== 'load' && G.mode !== 'title') G.save(); });
     $('#bPlay').onclick = () => G.play(); $('#bMusic').onclick = () => G.menu('music'); $('#bBook').onclick = () => G.menu('book');
   }

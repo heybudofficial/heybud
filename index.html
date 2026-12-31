@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "HeyBud!", "url": "https://heybudmusic.com/", "image": "https://heybudmusic.com/img/share.jpg", "email": "heybudofficial@gmail.com", "foundingLocation": "Phoenix, Arizona", "sameAs": ["https://soundcloud.com/heybudofficial", "https://www.instagram.com/heybudofficial/", "https://www.facebook.com/heybudofficial/"]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a0592">
-<link rel="stylesheet" href="css/style.css?v=9156192d3e">
+<link rel="stylesheet" href="css/style.css?v=7f6fa473f2">
 </head>
 <body>
 <!-- the wordmark, and Bud traced from his own drawing in parts that can move -->
@@ -77,15 +77,18 @@
 <div id="menu" role="dialog" aria-label="HeyBud! World menu" hidden>
   <header>
     <svg class="word" viewBox="-265 -62 530 124" role="img" aria-label="HeyBud!"><use href="#word"/></svg>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tab-map" data-tab="map">Map</button><button role="tab" id="tab-quests" data-tab="quests">Quests</button><button role="tab" id="tab-music" data-tab="music">Music</button><button role="tab" id="tab-epk" data-tab="epk">EPK</button><button role="tab" id="tab-book" data-tab="book">Book</button><button role="tab" id="tab-more" data-tab="more">More</button>
-    </div>
+    <div class="strip"><div class="tabs" role="tablist">
+      <button role="tab" id="tab-map" data-tab="map">Map</button><button role="tab" id="tab-quests" data-tab="quests">Quests</button><button role="tab" id="tab-music" data-tab="music">Music</button><button role="tab" id="tab-book" data-tab="book">Book</button><button role="tab" id="tab-more" data-tab="more">More</button>
+    </div><a class="out" href="/epk/" target="_blank" rel="noopener">EPK<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9.500 9.500M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">, opens in a new tab</span></a></div>
     <button class="quiet" id="bShare">Share</button>
     <button class="quiet shut">Close</button>
   </header>
   <p id="why" hidden></p>
   <main role="tabpanel" tabindex="-1"></main>
 </div>
+
+<!-- the press kit has its own page in its own tab, so it never covers the game -->
+<a id="epk" class="quiet" href="/epk/" target="_blank" rel="noopener">EPK<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9.500 9.500M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">, opens in a new tab</span></a>
 
 <noscript><p>HeyBud! World needs JavaScript. Hear HeyBud! at <a href="https://soundcloud.com/heybudofficial">soundcloud.com/heybudofficial</a>, see his press kit at <a href="https://heybudmusic.com/epk/">heybudmusic.com/epk</a>, or book him at heybudofficial@gmail.com.</p></noscript>
 
@@ -100,7 +103,7 @@
   const start = async (hot) => {
     try {
       const three = 'three@0.159.0/build/three.min.js'; show(3); await load('js/three.min.js').catch(() => load('https://cdn.jsdelivr.net/npm/' + three)); show(24);
-      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'epk', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js?v=9156192d3e'); show(done + 1.03); }
+      for (const f of ['word', 'bud', 'gfx', 'kit', 'hero', 'audio', 'data', 'terrain', 'town', 'things', 'places', 'ui', 'temple', 'bosses', 'game']) { await load('js/' + f + '.js?v=7f6fa473f2'); show(done + 1.1); }
       if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['400 20px "Titan One"', '500 20px Urbanist', '400 20px "Share Tech Mono"'].map((f) => document.fonts.load(f))).catch(() => {}), new Promise((ok) => setTimeout(ok, 2500))]);
       await HB.game.boot(tick, hot); bar.classList.add('off'); setTimeout(() => { bar.hidden = true; }, 800);
     } catch (e) {

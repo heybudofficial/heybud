@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>HeyBud! press kit</title>
+<title>HeyBud! EPK</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Photos, logos, bio and every support set for HeyBud!, a DJ and producer from Phoenix, Arizona.">
 <meta name="theme-color" content="#2a0592">
@@ -48,5 +48,12 @@ h1 { font: 400 clamp(1.9rem, 6.4vw, 3rem)/1.05 var(--show); } h2 { font: 400 1.3
 <div class="pair"><a class="btn" href="https://www.instagram.com/heybudofficial/">Instagram</a><a class="btn" href="https://soundcloud.com/heybudofficial">SoundCloud</a><a class="btn" href="https://www.facebook.com/heybudofficial/">Facebook</a></div>
 </main>
 </div>
+<script>
+/* opened from the game: it is still waiting in its own tab, so close this one instead of starting a second game */
+if (document.referrer.split(/[?#]/)[0] === location.origin + '/') for (const a of document.querySelectorAll('a[href="/"]')) {
+  if (a.className) a.textContent = 'Back to the game';
+  a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); window.close(); setTimeout(() => { location.href = '/'; }, 300); });
+}
+</script>
 </body>
 </html>

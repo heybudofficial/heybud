@@ -195,11 +195,16 @@ body.keys .act { transform: scale(.86); transform-origin: 100% 100%; } body.keys
 #menu { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: auto minmax(0, 1fr); background: linear-gradient(#2a0592 0, #1a0259 38%, #0c002c 100%); }
 #menu > header { display: flex; align-items: center; gap: 18px; padding: calc(12px + var(--t)) calc(18px + var(--r)) 0 calc(18px + var(--l)); }
 #menu > header svg.word { width: 118px; flex: none; fill: #fff; }
-#menu .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
-#menu .tabs::-webkit-scrollbar { display: none; }
+#menu .strip { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+#menu .strip::-webkit-scrollbar { display: none; } #menu .tabs { display: contents; }
 #menu .tabs button { flex: none; padding: 13px 16px; font-weight: 700; color: var(--soft); border-bottom: 4px solid transparent; }
 #menu .tabs button[aria-selected=true] { color: #fff; border-color: var(--red); }
-#menu .tabs button:focus-visible { outline-offset: -4px; }
+#menu .tabs button:focus-visible, #menu .out:focus-visible { outline-offset: -4px; }
+/* the press kit opens in its own tab: a link in the corner until you press Play, and one at the end of the menu */
+#menu .out { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 13px 16px; font-weight: 700; color: var(--soft); text-decoration: none; border-bottom: 4px solid transparent; } #menu .out:hover { color: #fff; }
+#epk { position: fixed; z-index: 41; right: calc(14px + var(--r)); top: calc(14px + var(--t)); display: inline-flex; align-items: center; gap: 9px; transition: opacity .4s, visibility .4s; }
+#epk svg, #menu .out svg { width: 1em; height: 1em; flex: none; }
+#title.off ~ #epk, #menu:not([hidden]) ~ #epk { opacity: 0; visibility: hidden; }
 #menu .shut { flex: none; }
 #menu .quiet { background: rgba(255, 255, 255, .13); } #menu .quiet:hover { background: var(--violet); }
 #menu main { overflow-y: auto; overscroll-behavior: contain; padding: 24px calc(18px + var(--r)) calc(40px + var(--b)) calc(18px + var(--l)); }
@@ -232,17 +237,6 @@ body.keys .act { transform: scale(.86); transform-origin: 100% 100%; } body.keys
 #why { padding: 14px calc(18px + var(--r)) 0 calc(18px + var(--l)); color: var(--soft); }
 body.flat #menu { grid-template-rows: auto auto minmax(0, 1fr); } body.flat #menu .shut, body.flat #gl, body.flat #title, body.flat #load, body.flat #hud { display: none !important; }
 
-/* press kit */
-.epk .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34px; align-items: center; }
-.epk .ph { position: relative; border-radius: 14px; overflow: hidden; background: #150b0c; } .epk .ph img { display: block; width: 100%; height: auto; } .epk .ph .word { position: absolute; left: 7%; top: 5%; width: 62%; fill: #fff; }
-.epk .top p { margin-top: 12px; max-width: 36em; } .epk .pair { margin-top: 22px; } .epk .pair > * { display: inline-flex; flex-direction: column; justify-content: center; }
-#menu .epk .dl { background: var(--red); } #menu .epk .dl:hover { background: #ff2436; } .epk .dl small { display: block; margin-top: 7px; font-size: .9375rem; font-weight: 600; }
-.epk .sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; margin-top: 12px; }
-.epk .list li > * { width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 12px 4px; text-decoration: none; } .epk .list em { color: var(--soft); } .epk .hear { color: #fff; text-decoration: underline; text-underline-offset: 3px; margin-top: 3px; }
-.epk .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; } .epk .shots a { display: block; border-radius: 10px; overflow: hidden; } .epk .shots img { display: block; width: 100%; height: auto; }
-.epk .marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .epk .marks li { display: grid; grid-template-rows: 150px auto; justify-items: center; align-items: center; gap: 10px; padding: 18px 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, .1); }
-.epk .marks svg, .epk .marks img { max-width: 100%; max-height: 150px; width: auto; height: 100%; object-fit: contain; } .epk .marks svg.word { width: 88%; height: auto; fill: #fff; } .epk .marks small { font-size: 1rem; } .epk .fine { margin-top: 12px; color: var(--soft); }
-
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
   #boss { width: 66vw; bottom: calc(224px + var(--b)); } #boss b { font-size: 1.0625rem; margin-bottom: 4px; } #boss > i { height: 13px; }
@@ -251,13 +245,13 @@ body.flat #menu { grid-template-rows: auto auto minmax(0, 1fr); } body.flat #men
   #lap { top: calc(130px + var(--t)); }
   #toast { top: calc(126px + var(--t)); left: calc(12px + var(--l)); transform: none; max-width: calc(100vw - 122px); } #toast > div { justify-self: start; text-align: left; }
   #menu > header { flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
-  #menu .tabs { order: 3; flex-basis: 100%; justify-content: flex-start; margin: 0 -18px; padding: 0 8px; }
-  #menu .tabs button { padding: 12px 8px; flex: 1 0 auto; }
-  .epk .top, .epk .sets { grid-template-columns: minmax(0, 1fr); gap: 18px; } .epk .sets { gap: 0; } .epk .shots, .epk .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .epk .pair > * { flex: 1 1 40%; } .epk .pair .dl { flex-basis: 100%; }
+  #menu .strip { order: 3; flex-basis: 100%; justify-content: flex-start; margin: 0 -18px; padding: 0 8px; }
+  #menu .tabs button, #menu .out { padding: 12px 8px; flex: 1 0 auto; } #menu .out { gap: 5px; }
   #menu .two { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   #place { bottom: calc(236px + var(--b)); }
 }
-@media (max-width: 359px) { #menu > header { gap: 6px 8px; } #menu > header svg.word { width: 84px; } }
+@media (max-width: 379px) { #menu .tabs button, #menu .out { padding: 12px 5px; } }
+@media (max-width: 359px) { #menu > header { gap: 6px 8px; } #menu > header svg.word { width: 84px; } #menu .strip { gap: 0; } #menu .tabs button, #menu .out { font-size: .9375rem; padding: 12px 4px; } }
 @media (max-height: 600px) and (orientation: portrait) { #title p { display: none; } }
 @media (max-height: 520px) {
   .pills { flex-direction: row-reverse; align-items: center; }
